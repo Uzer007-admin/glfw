@@ -394,7 +394,10 @@ func CreateWindow(width, height int, title string, monitor *Monitor, share *Wind
 
 	w := C.glfwCreateWindow(C.int(width), C.int(height), t, m, s)
 	if w == nil {
-		return nil, acceptError(APIUnavailable, VersionUnavailable)
+		if err := acceptError(APIUnavailable, VersionUnavailable, FormatUnavailable, platformError); err != nil {
+			return nil, err
+		}
+		return nil, &Error{Code: platformError, Desc: "window creation failed without a native diagnostic"}
 	}
 
 	wnd := &Window{data: w}
