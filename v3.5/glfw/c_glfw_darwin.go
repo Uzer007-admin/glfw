@@ -9,6 +9,7 @@ package glfw
 #include "glfw/src/macos_time.c"
 #include "glfw/src/posix_module.c"
 #include "glfw/src/posix_thread.c"
+// Granio: NSGL допускает системный рендерер при отсутствии ускоренного формата.
 #include "glfw/src/nsgl_context.m"
 #include "glfw/src/egl_context.c"
 */
